@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard Admin</title>
+
+<link rel="stylesheet"
+href="/css/style.css">
+
+<style>
+
+.admin-wrap{
+    max-width:1200px;
+    margin:auto;
+    padding:40px 24px;
+}
+
+.admin-title{
+    font-family:var(--font-display);
+    font-size:32px;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+.admin-sub{
+    color:var(--text-3);
+    margin-bottom:30px;
+}
+
+.admin-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    padding:24px;
+    box-shadow:var(--shadow-sm);
+}
+
+.nav-link.active{
+    color:var(--green-deep);
+    font-weight:700;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+<div class="navbar-inner">
+
+<div class="logo"
+onclick="window.location.href='/'">
+
+<span class="logo-icon">🏸</span>
+
+<span class="logo-text">
+SmashCourt
+</span>
+
+</div>
+
+<nav class="nav-links">
+
+<a href="/"
+class="nav-link">
+Lapangan
+</a>
+
+<a href="/history"
+class="nav-link">
+History
+</a>
+
+<a href="/admin"
+class="nav-link active">
+Admin
+</a>
+
+<button
+class="cart-btn"
+onclick="logoutAdmin()">
+Logout
+</button>
+
+</nav>
+
+</div>
+</header>
+
+<div class="admin-wrap">
+
+<h1 class="admin-title">
+Dashboard Admin
+</h1>
+
+<p class="admin-sub">
+Kelola booking SmashCourt
+</p>
+
+<div class="admin-card">
+
+<h2>
+Selamat datang Admin 👋
+</h2>
+
+<p style="margin-top:10px;">
+Kamu berhasil login.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+if(
+localStorage.getItem(
+"isAdmin"
+)
+!== "true"
+){
+window.location.href =
+"/admin/login";
+}
+
+function logoutAdmin(){
+
+localStorage.removeItem(
+"isAdmin"
+);
+
+window.location.href =
+"/";
+}
+
+</script>
+
+</body>
+</html>
